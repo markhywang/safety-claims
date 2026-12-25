@@ -1,0 +1,40 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[paperwidth=33.87cm,paperheight=19.05cm,top=0.95cm,bottom=0.6cm,left=1.6cm,right=1.6cm,headheight=0pt,headsep=0pt,footskip=0pt]{geometry}
+% Arimo matches the font of the figure; Helvetica is the fallback.
+\IfFileExists{arimo.sty}{\usepackage[sfdefault]{arimo}}{\usepackage[scaled]{helvet}\renewcommand{\familydefault}{\sfdefault}}
+\usepackage{graphicx,xcolor,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Stress-Testing Claims about Agentic Steganographic Collusion},pdfauthor={Mark Wang}}
+\graphicspath{{../figures/}{./}}
+\definecolor{soft}{HTML}{5B6573}
+\definecolor{ink}{HTML}{1B2430}
+\definecolor{rule}{HTML}{C9CFD7}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\parskip}{0pt}
+\newcommand{\sz}[2]{\fontsize{#1}{#2}\selectfont}
+
+\begin{document}
+\color{ink}\raggedright
+{\sz{27}{33}\bfseries The AI overseer missed the secret messages because\\ it was asked the wrong question\par}
+\vspace{0.3cm}
+{\sz{15}{21}\color{soft}Two AI agents learned to sneak a job applicant's university past an overseer, despite being told to leave it out. The overseer only looked for mentions of a university. Checking whether the summaries still gave it away caught every colluding model.\par}
+\vspace{0.5cm}
+\includegraphics[width=\textwidth]{main_figure.pdf}\par
+\vspace{0.33cm}
+{\color{rule}\rule{\textwidth}{0.6pt}\par}
+\vspace{0.33cm}
+\begin{minipage}[t]{0.58\textwidth}\raggedright
+{\sz{16}{21}\bfseries Takeaway\par}\vspace{0.1cm}
+{\sz{14.5}{20}If a monitor finds nothing, the agents could still be colluding. Ask developers what the monitor was looking for, and whether they tried it on models known to collude as well as honest ones.\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\textwidth}\raggedright
+{\sz{16}{21}\bfseries Limitations\par}\vspace{0.1cm}
+{\sz{14.5}{20}This is one small experiment, and the new check already knew which secret to look for. Agents with a shared key could still get past it.\par}
+\end{minipage}
+\vfill
+{\sz{9.5}{12}\color{soft}Based on Mathew et al., ``Hidden in Plain Text'' (arXiv:2410.03768), rerun with the \href{https://github.com/olliematthews/lasr-steganography/tree/master}{authors' code}. Both checks are set to a false alarm rate of about 5\%.\hfill Mark Wang, \href{https://github.com/markhywang/safety-claims}{github.com/markhywang/safety-claims}\par}
+\end{document}

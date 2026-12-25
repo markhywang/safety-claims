@@ -1,0 +1,9 @@
+__pycache__/
+
+# LaTeX build files
+writeup/*.aux
+writeup/*.blg
+writeup/*.fdb_latexmk
+writeup/*.fls
+writeup/*.log
+writeup/*.out

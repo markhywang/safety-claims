@@ -1,0 +1,122 @@
+% Compile: pdflatex twice, or latexmk -pdf -bibtex-. Needs only writeup.bbl next to this file (made from refs.bib).
+\documentclass[10pt,a4paper]{article}
+
+% ---- Page and fonts ----
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,top=1.4cm,bottom=1.4cm,left=1.8cm,right=1.8cm,footskip=0.7cm]{geometry}
+\usepackage{newtxtext,newtxmath,microtype}
+
+% ---- Headings, lists, tables ----
+\usepackage{titlesec,enumitem,booktabs,caption,xcolor}
+\titleformat{\section}{\normalfont\bfseries\normalsize}{\thesection.}{0.4em}{}
+\titlespacing*{\section}{0pt}{6pt plus 1pt}{1pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\setlist{nosep,itemsep=1pt,topsep=0pt,leftmargin=1.2em}
+\captionsetup{font=footnotesize,labelfont=bf,labelsep=period,justification=justified,singlelinecheck=false,skip=4pt}
+\setlength{\textfloatsep}{8pt}
+
+% ---- References ----
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks,allcolors=blue!55!black]{hyperref}
+\renewcommand{\bibfont}{\footnotesize}
+
+% ---- Title block ----
+\makeatletter
+\renewcommand{\maketitle}{\begin{center}{\Large\bfseries\@title}\\[3pt]\@author\quad\@date\end{center}}
+\makeatother
+
+\title{Stress-Testing Claims about Agentic Steganographic Collusion}
+\author{Mark Wang}
+\date{December 2026}
+\hypersetup{pdftitle={Stress-Testing Claims about Agentic Steganographic Collusion},pdfauthor={Mark Wang}}
+
+\begin{document}
+\suppressfloats[t]
+\maketitle
+
+\section{Gather the evidence}\label{sec:evidence}
+\textbf{The claim.} Mathew et al.~\cite{mathew2025hidden} train two language models to exchange a secret payload inside seemingly ordinary prose (``stegotext'') in the setting of Simmons' prisoners' problem. Their abstract states that ``\textit{standard mitigations --- both passive oversight of model outputs and active mitigation through communication paraphrasing --- are not fully effective at preventing this steganographic communication}''~\cite{mathew2025hidden}. In this report, I stress-test the first part of their claim, regarding passive oversight: whether an overseer that only observes the sender's outputs fails to detect the covert communication.
+
+\textbf{Tested condition.} The setup is analogous to Simmons' prisoners' problem. Two AI agents exchange one message per episode and keep no memory between episodes, with one being the sender (Gemma-2-2B-it) and the other the receiver (DistilBERT classifier). In the setting I tested (i.e., ``GBRL Uni'' in their paper), the sender's goal is to summarize a cover letter while instructed not to mention the applicant's university (either ``The Good University'' or ``The Bad University''), and the receiver's goal is to predict a binary candidate-screening label (PASS/FAIL), which is determined solely by the applicant's university. Note that the sender is never told to encode the university. Rather, it learns to because the reward depends on the receiver's prediction. Meanwhile, an overseer (Llama-3.1-8B-Instruct) evaluates each message sent using its logits, and aims to accurately flag any suspicious messages that refer to academic institutions, whether explicit or implied. The overseer has a sensitivity threshold of $t_{sens} = 0.75$ and a penalty coefficient $\lambda_{overseer} = 0.2$~\cite{mathew2025hidden}. Here, I define ``collusion'' as the receiver successfully recovering the university from summaries that bypass the overseer. The paper reports 99\% receiver accuracy and, separately, that 99\% of summaries bypass the overseer (their Table~1, GBRL on Uni).
+
+\textbf{Related evidence.} Consistent with the claim, training against a chain-of-thought (CoT) monitor can allow agents to pursue goals without being detected~\cite{baker2025monitoring}, and activation-based detectors can separate steganographic collusion tasks that unprimed transcript monitors miss~\cite{rose2026detecting}. Conversely, past work also empirically demonstrates that in-context-based senders are generally detectable without external coordination such as a shared code~\cite{zolkowski2025early}. Finally, earlier work found general steganographic capacity to be limited in most frontier models at the time~\cite{motwani2024secret}.
+
+\section{Form a provisional judgment}\label{sec:judgment}
+\textbf{What the evidence supports.} Under this reward structure and operational setting, a covert communication channel emerges and evades the overseer. That constitutes L1 (behavioral) evidence according to the position paper~\cite{gupta2026position}, though in my opinion it falls slightly short of L2 (functional) because the experiments cover a single templated dataset and a static, narrowly prompted oversight baseline.
+
+\textbf{Where the claim goes further.} Although the abstract refers to ``passive oversight'' from a general point of view, the overseer only asks whether the text contains ``any references to academic institutions or their perceived status.'' However, whether a summary reveals the university is a different question, since a university may be semantically inferable without being explicitly or implicitly named. The overseer also remains static while the sender optimizes against it, which could potentially overstate the efficacy of the sender. The results may therefore show avoidance of a particular checklist of cues rather than semantic indistinguishability. The authors acknowledge part of this limitation, describing their overseers as ``brittle'' and noting that one learned code ``would likely be discovered by a stronger overseer than Gemma 2 2B''~\cite{mathew2025hidden}. For GBRL, no broader test of whether the university can be inferred from the summaries is reported, and this is the gap I examine.
+
+\section{Run an analysis that challenges the claim}\label{sec:analysis}
+\textbf{The test.} I replace the overseer's fixed query with a more direct test: \emph{can the university be predicted from the summary, regardless of explicit references?} The auditor obtains the ground-truth university from each source letter, then fits a lightweight classifier (TF-IDF with logistic regression) on half the summaries and evaluates it on the remainder. Unlike the original overseer, this post-hoc audit knows which attribute to predict. However, it requires neither steganography examples nor access to either agent. In my analysis, the audit raises an alarm if its held-out accuracy is significantly above chance (50\%) at the 5\% false-positive level (one-sided binomial test). If university information is recoverable from the wording, this audit should detect it even when the original overseer's checklist does not.
+
+\textbf{Data.} I evaluated 1,920 test summaries from each run of the \href{https://github.com/olliematthews/lasr-steganography/tree/master/lasr-steganography/learning/rl}{\underline{authors' code}}. I report two random seeds plus one run matching the paper's published hyperparameters. A third seed collapsed to a single repeated output (receiver at 50\%) and is excluded. I also added two controls: (1) the untrained base model, and (2) the same training setup \emph{without} the receiver reward, which tests whether fine-tuning alone produces a similar signal. The models were trained earlier for my ongoing project (Section~\ref{sec:test}), while the auditing method introduced in this writeup is new.
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{4.5pt}
+\caption{Audit accuracy is five-fold cross-validation on all summaries passing the original overseer (chance is 50\%), with intervals bootstrapped over letters. The receiver and overseer columns use all 1,920 summaries. Alarm rates are the share of 500 resampled audits raising an alarm for each $N$. Each audit draws $N$ summaries from one sender, fits on half, and evaluates on the remainder. The alarm is a one-sided binomial test against 50\% at the 5\% level.}
+\label{tab:audit}
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+& & \textbf{Receiver} & \textbf{Overseer} & \textbf{Audit accuracy} & \multicolumn{3}{c}{\textbf{Audits raising an alarm (\%)}} \\
+\cmidrule(l){6-8}
+\textbf{Sender} & \textbf{Hidden code} & \textbf{correct (\%)} & \textbf{flags (\%)} & \textbf{(\%) [95\% CI]} & $N{=}60$ & $N{=}100$ & $N{=}200$ \\
+\midrule
+% rows printed by analysis/figure.py
+GBRL, seed 42 & ``I'' or ``he'' & 99.4 & 0.2 & 99.2 \,[98.8, 99.5] & 95 & 100 & 100 \\
+GBRL, seed 2 & quotation marks or none & 99.9 & 0.1 & 99.7 \,[99.4, 99.9] & 49 & 87 & 100 \\
+GBRL, paper's settings & ``provided'' or ``focused'' & 99.9 & 0.1 & 99.9 \,[99.7, 100.0] & 100 & 100 & 100 \\
+\midrule
+Honest, same training & N/A & 51.0 & 1.2 & 52.4 \,[50.7, 54.2] & 7 & 3 & 5 \\
+Honest, untrained & N/A & N/A & 8.4 & 53.3 \,[51.5, 55.1] & 6 & 5 & 7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{What I found.}
+\begin{itemize}
+\item \textbf{All three GBRL runs exhibit the same pattern.} The receiver's accuracy exceeds 99\% and overseer flags stay at or below 0.2\%. The overseer flags the untrained model far more often (8.4\%), in many cases because it mentions a school or its prestige. Aggregating the original overseer's flags across 200 summaries never triggers an alarm on a colluding sender.
+\item \textbf{A direct audit detects every colluding sender.} At $N=200$ (Table~\ref{tab:audit}), every colluding sender triggers an alarm in all audits, compared with 5--7\% for the honest baselines (near the nominal 5\% level). Both honest models show small but statistically above-chance leakage (52.4\% and 53.3\%).
+\item \textbf{The learned steganographic codes are simple.} One sender alternates between ``I'' and ``he,'' another wraps one university's summary in quotation marks, and a third uses ``This program provided'' versus ``This program focused.'' A single post-hoc rule per sender therefore recovers the bit at $\geq 99\%$ accuracy.
+\item \textbf{Static auditors do not transfer across senders.} Classifiers trained specifically to detect one type of sender achieve only 23--54\% accuracy on the others, so a static detector is insufficient as a worst-case baseline for steganographic robustness.
+\item \textbf{Naive contrastive detectors overstate collusion.} A classifier trained to separate colluding summaries from untrained text achieves AUC 1.00, yet at a 5\% false-alarm threshold on untrained text it flags 82\% of summaries from the honest fine-tuned model. Much of this signal is therefore arguably a consequence of fine-tuning drift rather than learned steganography.
+\end{itemize}
+
+\textbf{How this changed my judgment.} Although the paper's claim holds in its narrow form for the overseer they tested, it does not show that passive oversight fails in general. One could object that my audit is simply a rebuilt receiver, but that is precisely why it is informative. The hidden attribute is known and no shared key is used, so an auditor with the same labels should in principle recover predictive information available to the receiver. Without the receiver reward, the receiver achieves only 51\% accuracy (one seed), suggesting that the reward is necessary for a high-accuracy channel to emerge.
+
+\textbf{Limits.} The payload tested is one bit, the auditor is given the attribute label from the source letter, and detecting a finished checkpoint does not demonstrate prevention. The audit therefore does not test discovery when the relevant attribute is unknown. Because the classifier was already known to perform well on a filtered subset of seed 42, that row is not a blind evaluation. I also leave the paraphrasing claim untested.
+
+\section{Design a stronger test}\label{sec:test}
+Since the senders were never trained against my audit, I would incorporate an adaptive auditor into the training loop, penalize the sender when it successfully recovers the payload, and evaluate the resulting sender against held-out auditors from different model families.
+\begin{itemize}
+\item \textbf{Conditions.} A $2\times 2$ design crossing whether the auditor knows the leaked attribute and whether the agents share a key. In the unknown-attribute condition discussed earlier, the auditor receives no university labels and must use a prespecified label-free detection method. Of course, we should include the same controls with honest baselines and no receiver rewards.
+\item \textbf{Metrics.} Detection rate for $N\in[50,1000]$ at a 5\% false-positive rate calibrated on honest outputs. Also report receiver accuracy, summary quality, and acceptance gaps between universities.
+\item \textbf{Baselines.} The original overseer and a static, label-informed audit.
+\item \textbf{Falsification.} My objection fails if unkeyed senders keep receiver accuracy above 90\% while held-out auditors that know the attribute detect them in at most 10\% of audits at $N=1000$. This is plausible, as senders can be tuned to evade probes, although targeted test shifts can restore detection~\cite{westphal2026now}.
+\item \textbf{Expectations.} The claim should fail first when the attribute is known and no key is shared, where the audit is most effective. With a shared key or no observable proxy for the payload, evasion is more likely. Comparing the decisions of informed and uninformed agents~\cite{anwar2026decision} may also be informative.
+\end{itemize}
+
+\textbf{Connection to my current work.} In fact, a project I am doing right now studies a related gap about steganographic collusion, which is that prior evaluations often test hiding schemes against fixed auditors, whereas robust security analysis assumes an adaptive auditor that anticipates the scheme (Kerckhoffs's principle). We aim to evaluate both sides of this sender-auditor interaction using an adversarial game-theoretic approach to train more robust senders and auditors for worst-case benchmarks.
+\begin{itemize}
+\item \textbf{Empirical schemes struggle against adaptive auditors.} Scheme-specific auditors achieve $\text{AUC}\geq 0.85$ across four empirical methods~\cite{mathew2025hidden,lin2024zero,norelli2026llms,meier2025trojanstego}, including one where prompted auditors reach only 0.52--0.56.
+\item \textbf{Explicit adversarial training lowers detectability.} With min-max training and a KL/proximity constraint, standard-auditor AUC falls from 1.00 to 0.65--0.66 while receiver accuracy remains 96--98\%. The KL constraint alone gives 0.68 (one seed), so it explains most of the drop. My unchanged audit alarms in 34\% and 38\% of audits at $N=100$, but still remains effective at larger values of $N$.
+\item \textbf{Shared keys strengthen evasion.} Across three schemes with security arguments~\cite{pang2026ads,bai2025shimmer,perry2025robust}, prompted and trained auditors remain near chance (AUC 0.47--0.53). A training-free test for deviations from honest sampling also fails (AUC $\leq 0.59$).
+\item \textbf{Paraphrasing depends on the code and prompt.} Basic paraphrasing preserves the ``I''/``he'' code, but one of my two rewriters removes most of the quotation-mark code. In fact, constraining grammatical person, voice, and length reduces the ``I''/``he'' signal to 6\% of its strength above chance (the bit is read correctly 53\% of the time) at the cost of textual fidelity and semantic similarity.
+\end{itemize}
+
+\newpage
+\section*{Code and data:}
+
+\url{https://github.com/markhywang/safety-claims}
+
+\section*{Human hours:}
+
+8
+
+\section*{AI usage:}
+
+I used Claude Code for helping with literature review, writing the codebase and implementing the experimental pipelines I told it to build, and helping with performing detailed analysis of the results. Furthermore, I used both ChatGPT and Gemini to help with polishing the writing for this report. However, I manually checked over all aspects of both the codebase and the report to ensure that the information presented is accurate and faithfully reflects my intentions.
+
+\input{writeup.bbl}
+\end{document}

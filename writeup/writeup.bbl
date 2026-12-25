@@ -1,0 +1,124 @@
+\begin{thebibliography}{14}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Mathew et~al.(2025)Mathew, Matthews, McCarthy, Velja, {Schroeder de
+  Witt}, Cope, and Schoots]{mathew2025hidden}
+Yohan Mathew, Ollie Matthews, Robert McCarthy, Joan Velja, Christian {Schroeder
+  de Witt}, Dylan Cope, and Nandi Schoots.
+\newblock Hidden in plain text: Emergence \& mitigation of steganographic
+  collusion in {LLM}s.
+\newblock In \emph{Proceedings of the 14th International Joint Conference on
+  Natural Language Processing and the 4th Conference of the Asia-Pacific
+  Chapter of the Association for Computational Linguistics (IJCNLP-AACL)},
+  pages 585--624, 2025.
+\newblock URL \url{https://arxiv.org/abs/2410.03768v2}.
+\newblock arXiv:2410.03768v2.
+
+\bibitem[Baker et~al.(2025)Baker, Huizinga, Gao, Dou, Guan, Madry, Zaremba,
+  Pachocki, and Farhi]{baker2025monitoring}
+Bowen Baker, Joost Huizinga, Leo Gao, Zehao Dou, Melody~Y. Guan, Aleksander
+  Madry, Wojciech Zaremba, Jakub Pachocki, and David Farhi.
+\newblock Monitoring reasoning models for misbehavior and the risks of
+  promoting obfuscation.
+\newblock \emph{arXiv preprint arXiv:2503.11926}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2503.11926}.
+
+\bibitem[Rose et~al.(2026)Rose, Cullen, Abdelnabi, Torr, Kaplowitz, and
+  {Schroeder de Witt}]{rose2026detecting}
+Aaron Rose, Carissa Cullen, Sahar Abdelnabi, Philip Torr, Brandon~Gary
+  Kaplowitz, and Christian {Schroeder de Witt}.
+\newblock Detecting multi-agent collusion through multi-agent interpretability.
+\newblock \emph{arXiv preprint arXiv:2604.01151}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2604.01151}.
+
+\bibitem[Zolkowski et~al.(2025)Zolkowski, Nishimura-Gasparian, McCarthy,
+  Zimmermann, and Lindner]{zolkowski2025early}
+Artur Zolkowski, Kei Nishimura-Gasparian, Robert McCarthy, Roland~S.
+  Zimmermann, and David Lindner.
+\newblock Early signs of steganographic capabilities in frontier {LLM}s.
+\newblock \emph{arXiv preprint arXiv:2507.02737}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2507.02737}.
+
+\bibitem[Motwani et~al.(2024)Motwani, Baranchuk, Strohmeier, Bolina, Torr,
+  Hammond, and {Schroeder de Witt}]{motwani2024secret}
+Sumeet~Ramesh Motwani, Mikhail Baranchuk, Martin Strohmeier, Vijay Bolina,
+  Philip H.~S. Torr, Lewis Hammond, and Christian {Schroeder de Witt}.
+\newblock Secret collusion among {AI} agents: Multi-agent deception via
+  steganography.
+\newblock \emph{arXiv preprint arXiv:2402.07510}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2402.07510}.
+
+\bibitem[Gupta et~al.(2026)Gupta, Nutter, Stante, Krause, Tram{\`e}r, Fluri,
+  Chen, and Hedstr{\"o}m]{gupta2026position}
+Vansh Gupta, Peter Nutter, Samuel Stante, Andreas Krause, Florian Tram{\`e}r,
+  Lukas Fluri, Xin Chen, and Anna Hedstr{\"o}m.
+\newblock Position: Anthropomorphic misalignment research needs stronger
+  evidence.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2606.07612}.
+\newblock arXiv:2606.07612.
+
+\bibitem[Westphal et~al.(2026)Westphal, Douglas, Navaie, Pimentel, and
+  Rosas]{westphal2026now}
+Charles Westphal, Timothy Douglas, Keivan Navaie, Tiago Pimentel, and
+  Fernando~E. Rosas.
+\newblock Now you (still) see me: Detecting evasive steganographic payloads in
+  {LLM}s.
+\newblock \emph{arXiv preprint arXiv:2606.09411}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2606.09411}.
+
+\bibitem[Anwar et~al.(2026)Anwar, Piskorz, Baek, Africa, Weatherall, Tegmark,
+  {Schroeder de Witt}, van~der Schaar, and Krueger]{anwar2026decision}
+Usman Anwar, Julianna Piskorz, David~D. Baek, David Africa, Jim Weatherall, Max
+  Tegmark, Christian {Schroeder de Witt}, Mihaela van~der Schaar, and David
+  Krueger.
+\newblock A decision-theoretic formalisation of steganography with applications
+  to {LLM} monitoring.
+\newblock \emph{arXiv preprint arXiv:2602.23163}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2602.23163}.
+
+\bibitem[Lin et~al.(2024)Lin, Luo, Zhang, and Luo]{lin2024zero}
+Ke~Lin, Yiyang Luo, Zijian Zhang, and Ping Luo.
+\newblock Zero-shot generative linguistic steganography.
+\newblock In \emph{Proceedings of the 2024 Conference of the North American
+  Chapter of the Association for Computational Linguistics (NAACL)}, pages
+  5168--5182, 2024.
+
+\bibitem[Norelli and Bronstein(2026)]{norelli2026llms}
+Antonio Norelli and Michael~M. Bronstein.
+\newblock {LLM}s can hide text in other text of the same length.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2026.
+\newblock URL \url{https://openreview.net/forum?id=VbTLgEUocp}.
+
+\bibitem[Meier et~al.(2025)Meier, Wahle, R{\"o}ttger, Ruas, and
+  Gipp]{meier2025trojanstego}
+Dominik Meier, Jan~Philip Wahle, Paul R{\"o}ttger, Terry Ruas, and Bela Gipp.
+\newblock {TrojanStego}: Your language model can secretly be a steganographic
+  privacy leaking agent.
+\newblock In \emph{Proceedings of the 2025 Conference on Empirical Methods in
+  Natural Language Processing (EMNLP)}, pages 27244--27261, 2025.
+\newblock \doi{10.18653/v1/2025.emnlp-main.1386}.
+
+\bibitem[Pang and Bai(2026)]{pang2026ads}
+Kaiyi Pang and Minhao Bai.
+\newblock Provable secure steganography based on adaptive dynamic sampling.
+\newblock In \emph{35th USENIX Security Symposium}, pages 3143--3159, 2026.
+
+\bibitem[Bai et~al.(2025)Bai, Pang, Liao, Yang, and Huang]{bai2025shimmer}
+Minhao Bai, Kaiyi Pang, Guorui Liao, Jinshuai Yang, and Yongfeng Huang.
+\newblock Shimmer: A provably secure steganography based on entropy collecting
+  mechanism.
+\newblock In \emph{34th USENIX Security Symposium}, pages 5949--5965, 2025.
+
+\bibitem[Perry et~al.(2025)Perry, Gupte, Pitta, and Rotem]{perry2025robust}
+Neil Perry, Sanket Gupte, Nishant Pitta, and Lior Rotem.
+\newblock Robust steganography from large language models.
+\newblock \emph{arXiv preprint arXiv:2504.08977}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2504.08977}.
+
+\end{thebibliography}
